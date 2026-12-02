@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Una invitación especial</title>
+
+    <link rel="stylesheet" href="css/portada.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <main class="presentation">
+      <!-- PRIMERA PORTADA: NIÑA -->
+      <section class="scene scene-one active" id="sceneOne">
+        <div class="scene-card">
+          <img
+            src="assets/img/niña.png"
+            alt="Fotografía de Martina"
+            class="scene-image"
+          />
+
+          <div class="image-overlay"></div>
+
+          <div class="scene-caption">
+            <span class="caption-decoration etapa etapa-1">♡</span>
+
+            <p class="etapa etapa-1">Una bendición de Dios</p>
+
+            <h1 class="etapa etapa-2">Mi Bautizo</h1>
+
+            <span class="caption-line etapa etapa-2"></span>
+
+            <h2 class="etapa etapa-3">Un día lleno de amor y felicidad</h2>
+
+            <span class="caption-decoration etapa etapa-3">✧</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEGUNDA PORTADA: FAMILIA -->
+      <section class="scene scene-two" id="sceneTwo">
+        <div class="scene-card">
+          <img
+            src="assets/img/familia.png"
+            alt="Fotografía de la familia"
+            class="scene-image"
+          />
+
+          <div class="image-overlay"></div>
+
+          <div class="scene-caption">
+            <span class="caption-decoration etapa etapa-1">♡</span>
+            
+
+            <p class="etapa etapa-1">
+              Un momento especial para nuestra familia
+            </p>
+
+            <h1 class="etapa etapa-2">Con amor y bendiciones</h1>
+
+            <span class="caption-line etapa etapa-2"></span>
+
+            <h2 class="etapa etapa-3">
+              Gracias por ser parte de nuestra alegría
+            </h2>
+
+            <span class="caption-decoration etapa etapa-3">✧</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÚSICA -->
+      <button id="musicButton" class="music-button" type="button">
+        ♫ Música
+      </button>
+
+      <audio
+        id="backgroundMusic"
+        src="assets/audio/musica-instrumental.mp3"
+        loop
+        preload="auto"
+        autoplay
+      ></audio>
+    </main>
+
+    <script src="js/portada.js"></script>
+  </body>
+</html>

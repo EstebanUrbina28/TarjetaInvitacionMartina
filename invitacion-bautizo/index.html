@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi Bautizo</title>
+    <meta
+      name="description"
+      content="Acompáñanos a celebrar un día lleno de amor y bendiciones."
+    />
+    <!-- Sustituye las URL de ejemplo por las URL públicas definitivas al publicar. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mi Bautizo" />
+    <meta
+      property="og:description"
+      content="Te invitamos a celebrar este día tan especial."
+    />
+    <meta
+      property="og:image"
+      content="https://TU-USUARIO.github.io/TU-REPOSITORIO/assets/img/portada.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://TU-USUARIO.github.io/TU-REPOSITORIO/"
+    />
+    <meta name="theme-color" content="#fbe8ee" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="page-invitation">
+    <main class="invitation-wrap">
+      <section class="invite-panel">
+        <div class="sparkle sparkle-a">✦</div>
+        <div class="sparkle sparkle-b">✧</div>
+        <div class="cross" aria-hidden="true">✝</div>
+        <div class="flower flower-top" aria-hidden="true">❀</div>
+        <div class="flower flower-side" aria-hidden="true">✿</div>
+        <p class="tiny-script">Con la bendición de Dios</p>
+        <img
+          id="childPhoto"
+          class="child-photo"
+          src="assets/img/niña.png"
+          alt="Fotografía de la niña"
+        />
+        <div class="butterfly butterfly-one" aria-hidden="true">🦋</div>
+        <p class="event-kicker">Mi Bautizo <span>♡</span></p>
+        <h1 id="childName"></h1>
+        <p id="message" class="welcome-message">
+          Con la bendición de Dios y el amor de mi familia, celebro este día tan
+          especial.
+        </p>
+
+        <div class="family-row">
+          <div>
+            <h2>Mis Padres</h2>
+            <p id="parents"></p>
+          </div>
+          <div class="heart-divider">♡</div>
+          <div>
+            <h2>Mis Padrinos</h2>
+            <p id="godparents">Ana Torres<br />Carlos Gómez</p>
+          </div>
+        </div>
+
+        <div class="event-row">
+          <article class="event-item">
+            <span class="event-icon">♧</span>
+            <div>
+              <h3>Ceremonia Religiosa</h3>
+              <p id="churchPlace">Iglesia San José</p>
+              <p id="churchDateTime">Sábado 24 de mayo · 12:00 p. m.</p>
+            </div>
+          </article>
+          <article class="event-item">
+            <span class="event-icon">♨</span>
+            <div>
+              <h3>Recepción y Cena</h3>
+              <p id="partyPlace">Salón Los Jardines</p>
+              <p id="partyTime">3:00 p. m.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="bottom-invite">
+          <div class="gold-divider"><span>♡</span></div>
+          <p>¡Te esperamos para compartir<br />este día tan especial!</p>
+        
+        </div>
+        <div class="bow" aria-hidden="true">🎀</div>
+        <div class="flower flower-bottom" aria-hidden="true">❀</div>
+      </section>
+
+      <section class="response-panel" id="rsvp">
+        <div class="floral-corner floral-right" aria-hidden="true">🌸</div>
+        <div class="floral-corner floral-left" aria-hidden="true">🌹</div>
+        <header class="response-heading">
+          <h2>¿Nos acompañas?</h2>
+          <p>Celebremos juntos este día tan especial</p>
+        </header>
+
+        <section id="rsvpContent" class="rsvp-card">
+          <div class="card-ribbon">Confirmación de asistencia</div>
+          <div class="small-heart">♡</div>
+          <form id="rsvpForm" class="rsvp-form">
+            <fieldset class="attendance-field">
+              <legend>
+                <span class="form-icon">♟</span> ¿Asistirás al bautizo?
+              </legend>
+              <div class="attendance-options">
+                <label class="attendance-choice yes-choice"
+                  ><input
+                    type="radio"
+                    name="attendance"
+                    value="Sí"
+                    required
+                  /><span>✓ &nbsp; Sí, asistiré</span></label
+                >
+                <label class="attendance-choice no-choice"
+                  ><input
+                    type="radio"
+                    name="attendance"
+                    value="No"
+                    required
+                  /><span>× &nbsp; No podré asistir</span></label
+                >
+              </div>
+            </fieldset>
+
+            <div id="menuSection" class="menu-section">
+              <label class="field-label">
+                <span class="form-icon">♨</span>
+                Selección de menú por asistente
+              </label>
+
+              <div id="menuContainer"></div>
+            </div>
+
+            <label class="field-label" for="guestName"
+              ><span class="form-icon">♟</span> Nombre del invitado</label
+            >
+            <input
+              id="guestName"
+              name="guestName"
+              class="styled-control"
+              required
+              maxlength="120"
+              placeholder="Escribe tu nombre..."
+            />
+
+            <label class="field-label" for="people"
+              ><span class="form-icon">♟♟</span> Número de asistentes</label
+            >
+            <div class="quantity-control">
+              <button
+                type="button"
+                id="minusPeople"
+                aria-label="Restar asistente"
+              >
+                −
+              </button>
+              <input
+                id="people"
+                name="people"
+                type="number"
+                min="0"
+                max="30"
+                value="1"
+                required
+              />
+              <button
+                type="button"
+                id="plusPeople"
+                aria-label="Agregar asistente"
+              >
+                +
+              </button>
+            </div>
+
+            <button class="submit-button" type="submit">
+              <span>✓</span> Confirmar asistencia
+            </button>
+            <p id="formMessage" class="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section id="thankYou" class="thank-you" hidden>
+          <div class="success-mark">✓</div>
+          <h2>¡Gracias!</h2>
+          <p>Tu confirmación ha sido registrada.</p>
+          <p>Será un gusto compartir este momento contigo.</p>
+          <div class="gold-divider"><span>♡</span></div>
+        </section>
+        <div class="butterfly butterfly-two" aria-hidden="true">🦋</div>
+        <div class="response-flowers" aria-hidden="true">🌹　✿　🌸</div>
+      </section>
+    </main>
+
+    <audio
+      id="backgroundMusic"
+      src="assets/audio/musica-instrumental.mp3"
+      loop
+    ></audio>
+    <button
+      id="musicButton"
+      class="music-button"
+      type="button"
+      aria-label="Activar o pausar música"
+      title="Música"
+    >
+      ♫
+    </button>
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
