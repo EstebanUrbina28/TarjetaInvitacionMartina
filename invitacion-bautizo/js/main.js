@@ -1,6 +1,4 @@
-
 document.addEventListener("DOMContentLoaded", async () => {
-
   // =====================================
   // CONFIGURACIÓN DE LA INVITACIÓN
   // =====================================
@@ -57,7 +55,9 @@ document.addEventListener("DOMContentLoaded", async () => {
           music.pause();
         }
       } catch (error) {
-        alert("No se pudo reproducir el audio. Comprueba el archivo de música.");
+        alert(
+          "No se pudo reproducir el audio. Comprueba el archivo de música.",
+        );
       }
     });
   }
@@ -76,10 +76,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const menuOptions = [
     { value: "Cuy asado", label: "🍗 1/2 Cuy asado" },
     { value: "Frito pastuso", label: "🍗 Frito pastuso" },
-    {
-      value: "Carne a la plancha",
-      label: "🥩 Carne a la plancha (cerdo, res o pollo)"
-    }
+    { value: "Carne a la plancha", label: "🥩 Carne a la plancha (cerdo, res o pollo)", },
+    { value: "Alitas de pollo", label: "🍗 Alitas de pollo bañadas en salsa BBQ + 🍟 papa a la francesa",},
   ];
 
   // =====================================
@@ -87,9 +85,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   // =====================================
 
   function generarMenus() {
-
     const attendance = document.querySelector(
-      'input[name="attendance"]:checked'
+      'input[name="attendance"]:checked',
     )?.value;
 
     if (attendance === "No") {
@@ -100,22 +97,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     menuSection.style.display = "block";
 
-    const cantidad = Math.max(
-      0,
-      Math.min(30, Number(peopleInput.value) || 0)
-    );
+    const cantidad = Math.max(0, Math.min(30, Number(peopleInput.value) || 0));
 
     const menusAnteriores = [
-      ...menuContainer.querySelectorAll(".guest-menu-item")
-    ].map(item => ({
+      ...menuContainer.querySelectorAll(".guest-menu-item"),
+    ].map((item) => ({
       menu: item.querySelector(".guest-menu")?.value || "",
-      infantil: item.querySelector(".infantil-menu")?.value || ""
+      infantil: item.querySelector(".infantil-menu")?.value || "",
     }));
 
     menuContainer.innerHTML = "";
 
     for (let i = 0; i < cantidad; i++) {
-
       const wrapper = document.createElement("div");
       wrapper.className = "guest-menu-item";
 
@@ -136,7 +129,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       select.appendChild(placeholder);
 
-      menuOptions.forEach(option => {
+      menuOptions.forEach((option) => {
         const optionElement = document.createElement("option");
         optionElement.value = option.value;
         optionElement.textContent = option.label;
@@ -176,19 +169,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   // =====================================
 
   document.getElementById("minusPeople").addEventListener("click", () => {
-    peopleInput.value = Math.max(
-      0,
-      (Number(peopleInput.value) || 0) - 1
-    );
+    peopleInput.value = Math.max(0, (Number(peopleInput.value) || 0) - 1);
 
     generarMenus();
   });
 
   document.getElementById("plusPeople").addEventListener("click", () => {
-    peopleInput.value = Math.min(
-      30,
-      (Number(peopleInput.value) || 0) + 1
-    );
+    peopleInput.value = Math.min(30, (Number(peopleInput.value) || 0) + 1);
 
     generarMenus();
   });
@@ -200,10 +187,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   // TIPO DE ASISTENCIA
   // =====================================
 
-  document.querySelectorAll('input[name="attendance"]').forEach(radio => {
-
+  document.querySelectorAll('input[name="attendance"]').forEach((radio) => {
     radio.addEventListener("change", () => {
-
       if (
         radio.checked &&
         radio.value === "Sí" &&
@@ -214,7 +199,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       generarMenus();
     });
-
   });
 
   // Generar los menús iniciales
@@ -225,21 +209,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   // =====================================
 
   form.addEventListener("submit", async (e) => {
-
     e.preventDefault();
 
     if (!cfg.appsScriptUrl) {
-      msg.textContent = "La confirmación todavía no está conectada. Configura la URL de Google Apps Script.";
+      msg.textContent =
+        "La confirmación todavía no está conectada. Configura la URL de Google Apps Script.";
       return;
     }
 
     const attendance = form.querySelector(
-      'input[name="attendance"]:checked'
+      'input[name="attendance"]:checked',
     )?.value;
 
-    const guestName = form.querySelector(
-      '[name="guestName"]'
-    ).value.trim();
+    const guestName = form.querySelector('[name="guestName"]').value.trim();
 
     let cantidad = Number(peopleInput.value);
 
@@ -260,19 +242,26 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // Obtener los menús de cada asistente
-    const menus = attendance === "Sí"
-      ? [...menuContainer.querySelectorAll(".guest-menu")].map(select => select.value)
-      : [];
+    const menus =
+      attendance === "Sí"
+        ? [...menuContainer.querySelectorAll(".guest-menu")].map(
+            (select) => select.value,
+          )
+        : [];
 
-    const menuInfantil = attendance === "Sí"
-      ? [...menuContainer.querySelectorAll(".infantil-menu")].map(select => select.value)
-      : [];
+    const menuInfantil =
+      attendance === "Sí"
+        ? [...menuContainer.querySelectorAll(".infantil-menu")].map(
+            (select) => select.value,
+          )
+        : [];
 
     if (
       attendance === "Sí" &&
-      (menus.some(menu => !menu) || menuInfantil.some(menu => !menu))
+      (menus.some((menu) => !menu) || menuInfantil.some((menu) => !menu))
     ) {
-      msg.textContent = "Selecciona el menú y la opción infantil de cada asistente.";
+      msg.textContent =
+        "Selecciona el menú y la opción infantil de cada asistente.";
       return;
     }
 
@@ -283,7 +272,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       attendance: attendance,
       people: cantidad,
       menus: menus,
-      menuInfantil: menuInfantil
+      menuInfantil: menuInfantil,
     };
 
     const button = form.querySelector(".submit-button");
@@ -293,14 +282,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     msg.textContent = "";
 
     try {
-
       await fetch(cfg.appsScriptUrl, {
         method: "POST",
         mode: "no-cors",
         headers: {
-          "Content-Type": "text/plain;charset=utf-8"
+          "Content-Type": "text/plain;charset=utf-8",
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       });
 
       document.getElementById("rsvpContent").hidden = true;
@@ -309,34 +297,28 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       document.getElementById("thankYou").scrollIntoView({
         behavior: "smooth",
-        block: "center"
+        block: "center",
       });
-
     } catch (error) {
-
       console.error("Error al enviar la confirmación:", error);
 
-      msg.textContent = "No fue posible enviar la respuesta. Inténtalo nuevamente.";
-
+      msg.textContent =
+        "No fue posible enviar la respuesta. Inténtalo nuevamente.";
     } finally {
-
       button.disabled = false;
       button.innerHTML = "<span>✓</span> Confirmar asistencia";
-
     }
-
   });
-
 });
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === "getConfig") {
-    return ContentService
-      .createTextOutput("{}")
-      .setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput("{}").setMimeType(
+      ContentService.MimeType.JSON,
+    );
   }
 
-  return ContentService
-    .createTextOutput("Servicio de confirmaciones activo")
-    .setMimeType(ContentService.MimeType.TEXT);
+  return ContentService.createTextOutput(
+    "Servicio de confirmaciones activo",
+  ).setMimeType(ContentService.MimeType.TEXT);
 }
