@@ -8,11 +8,11 @@ defaults: {
     photoUrl: "assets/img/niña.png",
     parents: "Esteban Urbina\nKaren Dávila",
     godparents: "Mónica Bravo\nJuliana Dávila",
-    churchPlace: "Lugar de la ceremonia",
+    churchPlace: "Lugar de la ceremonia\n Capilla Sumatambo",
     churchDateTime: "26 de diciembre 2026 6:00 pm",
-    partyPlace: "Lugar de recepción",
+    partyPlace: "Lugar de recepción\nTorobajo, Cl 18 #50-110, Pasto, Nariño",
     partyTime: "8:00 pm",
-    eventDate: "Fecha por confirmar"
+    eventDate: "26 de diciembre 2026 8:00 pm"
 }
 
 };
