@@ -736,3 +736,126 @@ body {
 .guest-menu-item select {
     width: 100%;
 }
+
+
+/* CONTROL DE TAMAÑO DE ICONOS SVG */
+
+/* Destellos */
+.sparkle svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+/* Cruz */
+.cross svg {
+    width: 42px;
+    height: 42px;
+    display: block;
+}
+
+/* Flores */
+.flower svg,
+.floral-corner svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
+/* Mariposas */
+.butterfly svg {
+    width: 45px;
+    height: 45px;
+    display: block;
+}
+
+/* Lazo */
+.bow svg {
+    width: 55px;
+    height: 42px;
+    display: block;
+}
+
+/* Iconos de eventos */
+.event-icon svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+}
+
+/* Iconos del formulario */
+.form-icon svg {
+    width: 19px;
+    height: 19px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Decoración inferior */
+.response-flowers svg {
+    width: 25px;
+    height: 25px;
+    display: inline-block;
+}
+
+/* Música */
+.music-button svg {
+    width: 23px;
+    height: 23px;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .cross svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .butterfly svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .bow svg {
+        width: 45px;
+        height: 35px;
+    }
+
+    .flower svg,
+    .floral-corner svg {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+/* AJUSTE DE LA CRUZ DECORATIVA */
+
+.cross {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cross svg {
+    width: 42px;
+    height: 42px;
+    display: block;
+}
+
+/* AJUSTE PARA CELULARES */
+@media (max-width: 600px) {
+
+    .cross {
+        top: 20px;
+        left: 16px;
+        right: auto;
+        width: 32px;
+        height: 32px;
+        z-index: 3;
+    }
+
+    .cross svg {
+        width: 32px;
+        height: 32px;
+    }
+}
