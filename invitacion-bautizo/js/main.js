@@ -3,15 +3,34 @@ document.addEventListener("DOMContentLoaded", async () => {
   // CONFIGURACIÓN DE LA INVITACIÓN
   // =====================================
 
-  const cfg = window.APP_CONFIG;
-  let data = { ...cfg.defaults };
+  const cfg = window.APP_CONFIG || {
+    defaults: {},
+    appsScriptUrl: "",
+  };
+
+  let data = { ...(cfg.defaults || {}) };
 
   if (cfg.appsScriptUrl) {
     try {
       const response = await fetch(cfg.appsScriptUrl + "?action=getConfig");
 
-      if (response.ok) {
-        data = { ...data, ...(await response.json()) };
+      if (!response.ok) {
+        throw new Error(`Error HTTP: ${response.status}`);
+      }
+
+      const responseText = await response.text();
+
+      try {
+        const remoteData = JSON.parse(responseText);
+
+        if (remoteData && typeof remoteData === "object") {
+          data = { ...data, ...remoteData };
+        }
+      } catch (parseError) {
+        console.warn(
+          "La configuración remota no devolvió JSON válido. Se mantienen los valores predeterminados.",
+          responseText,
+        );
       }
     } catch (error) {
       console.warn("No se pudo cargar la configuración remota.", error);
@@ -20,7 +39,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const put = (id, value) => {
     const el = document.getElementById(id);
-    if (el) el.textContent = String(value || "");
+
+    if (el) {
+      el.textContent = String(value ?? "");
+    }
   };
 
   put("childName", data.childName);
@@ -31,7 +53,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   put("churchDateTime", data.churchDateTime);
   put("partyPlace", data.partyPlace);
   put("partyTime", data.partyTime);
+  put("partyTimeV2", data.partyTimeV2);
   put("eventDate", data.eventDate);
+  put("eventUbi", data.eventUbi);
 
   const photo = document.getElementById("childPhoto");
 
@@ -40,26 +64,106 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // =====================================
-  // MÚSICA
+  // CONTROL DE MÚSICA
   // =====================================
 
   const music = document.getElementById("backgroundMusic");
   const musicButton = document.getElementById("musicButton");
 
-  if (music && musicButton) {
-    musicButton.addEventListener("click", async () => {
-      try {
+  if (music) {
+    // Reproducir una sola vez
+    music.loop = false;
+
+    const musicTime = sessionStorage.getItem("musicTime");
+    const musicPlaying = sessionStorage.getItem("musicPlaying");
+
+    // Estado inicial del botón
+    if (musicButton) {
+      musicButton.textContent = music.paused
+        ? "♫"
+        : "♫";
+    }
+
+    // Actualizar botón cuando comienza la reproducción
+    music.addEventListener("play", () => {
+      if (musicButton) {
+        musicButton.textContent = "♫";
+      }
+    });
+
+    // Actualizar botón cuando se pausa
+    music.addEventListener("pause", () => {
+      if (musicButton && !music.ended) {
+        musicButton.textContent = "♫";
+      }
+    });
+
+    // Cuando termina, queda detenida
+    music.addEventListener("ended", () => {
+      if (musicButton) {
+        musicButton.textContent = "♫";
+      }
+    });
+
+    // Recuperar música de la portada
+    if (musicTime !== null) {
+      const posicion = Number(musicTime);
+
+      const continuarMusica = async () => {
+        if (
+          Number.isFinite(posicion) &&
+          posicion >= 0 &&
+          posicion < music.duration
+        ) {
+          music.currentTime = posicion;
+        }
+
+        // Limpiar datos de transferencia
+        sessionStorage.removeItem("musicTime");
+        sessionStorage.removeItem("musicPlaying");
+
+        if (musicPlaying === "true") {
+          try {
+            await music.play();
+          } catch (error) {
+            console.warn("El navegador bloqueó la continuación de la música.");
+
+            if (musicButton) {
+              musicButton.textContent = "♫";
+            }
+          }
+        }
+      };
+
+      // Evitar esperar un evento que ya ocurrió
+      if (music.readyState >= 1) {
+        continuarMusica();
+      } else {
+        music.addEventListener("loadedmetadata", continuarMusica, {
+          once: true,
+        });
+      }
+    }
+
+    // Control manual
+    if (musicButton) {
+      musicButton.addEventListener("click", async () => {
         if (music.paused) {
-          await music.play();
+          try {
+            // Si terminó, volver a comenzar manualmente
+            if (music.ended) {
+              music.currentTime = 0;
+            }
+
+            await music.play();
+          } catch (error) {
+            console.warn("No se pudo reproducir la música.", error);
+          }
         } else {
           music.pause();
         }
-      } catch (error) {
-        alert(
-          "No se pudo reproducir el audio. Comprueba el archivo de música.",
-        );
-      }
-    });
+      });
+    }
   }
 
   // =====================================
@@ -73,11 +177,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   const form = document.getElementById("rsvpForm");
   const msg = document.getElementById("formMessage");
 
-  const menuOptions = [
-    { value: "Cuy asado", label: "🍗 1/2 Cuy asado" },
-    { value: "Frito pastuso", label: "🍗 Frito pastuso" },
-    { value: "Carne a la plancha", label: "🥩 Carne a la plancha (cerdo, res o pollo)", },
-    { value: "Alitas de pollo", label: "🍗 Alitas de pollo bañadas en salsa BBQ + 🍟 papa a la francesa",},
+  const menuOptionsAdulto = [
+    { value: "Cuy asado", label: "🐹 1/2 Cuy asado" },
+    { value: "Frito pastuso", label: "🍖 Frito pastuso" },
+    {
+      value: "Carne a la plancha",
+      label: "🥩 Carne a la plancha (cerdo, res o pollo)",
+    },
+  ];
+
+  const menuOptionsInfantil = [
+    {
+      value: "Alitas de pollo",
+      label: "🍗 Alitas BBQ + 🍟 papa a la francesa",
+    },
   ];
 
   // =====================================
@@ -99,11 +212,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const cantidad = Math.max(0, Math.min(30, Number(peopleInput.value) || 0));
 
+    // Conservar selecciones anteriores
     const menusAnteriores = [
       ...menuContainer.querySelectorAll(".guest-menu-item"),
     ].map((item) => ({
-      menu: item.querySelector(".guest-menu")?.value || "",
-      infantil: item.querySelector(".infantil-menu")?.value || "",
+      tipo: item.querySelector(".menu-tipo")?.value || "",
+      plato: item.querySelector(".guest-menu")?.value || "",
     }));
 
     menuContainer.innerHTML = "";
@@ -114,51 +228,71 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const label = document.createElement("label");
       label.className = "field-label";
-      label.textContent = `Menú del asistente ${i + 1}`;
+      label.textContent = `Asistente ${i + 1}`;
 
-      const select = document.createElement("select");
-      select.className = "styled-control guest-menu";
-      select.name = `menus[${i}]`;
-      select.required = true;
+      // Tipo de menú
+      const tipoSelect = document.createElement("select");
+      tipoSelect.className = "styled-control menu-tipo";
+      tipoSelect.name = `menuTipo[${i}]`;
+      tipoSelect.required = true;
 
-      const placeholder = document.createElement("option");
-      placeholder.value = "";
-      placeholder.textContent = "Selecciona un menú";
-      placeholder.disabled = true;
-      placeholder.selected = true;
-
-      select.appendChild(placeholder);
-
-      menuOptions.forEach((option) => {
-        const optionElement = document.createElement("option");
-        optionElement.value = option.value;
-        optionElement.textContent = option.label;
-        select.appendChild(optionElement);
-      });
-
-      select.value = menusAnteriores[i]?.menu || "";
-
-      const infantilLabel = document.createElement("label");
-      infantilLabel.className = "field-label";
-      infantilLabel.textContent = "¿Menú infantil?";
-
-      const infantilSelect = document.createElement("select");
-      infantilSelect.className = "styled-control infantil-menu";
-      infantilSelect.name = `menuInfantil[${i}]`;
-      infantilSelect.required = true;
-
-      infantilSelect.innerHTML = `
-        <option value="">Selecciona una opción</option>
-        <option value="Sí">Sí</option>
-        <option value="No">No</option>
+      tipoSelect.innerHTML = `
+        <option value="">Selecciona el tipo de menú</option>
+        <option value="Adulto">Menú adulto</option>
+        <option value="Infantil">Menú infantil</option>
       `;
 
-      infantilSelect.value = menusAnteriores[i]?.infantil || "";
+      // Selección del plato
+      const platoLabel = document.createElement("label");
+      platoLabel.className = "field-label";
+      platoLabel.textContent = "Selecciona el plato";
+
+      const platoSelect = document.createElement("select");
+      platoSelect.className = "styled-control guest-menu";
+      platoSelect.name = `menus[${i}]`;
+      platoSelect.required = true;
+
+      tipoSelect.value = menusAnteriores[i]?.tipo || "";
+
+      function actualizarPlatos() {
+        const tipo = tipoSelect.value;
+
+        platoSelect.innerHTML = `
+          <option value="">Selecciona un plato</option>
+        `;
+
+        let opciones = [];
+
+        if (tipo === "Adulto") {
+          opciones = menuOptionsAdulto;
+        } else if (tipo === "Infantil") {
+          opciones = menuOptionsInfantil;
+        }
+
+        opciones.forEach((option) => {
+          const elemento = document.createElement("option");
+
+          elemento.value = option.value;
+          elemento.textContent = option.label;
+
+          platoSelect.appendChild(elemento);
+        });
+
+        const platoAnterior = menusAnteriores[i]?.plato || "";
+
+        if (opciones.some((option) => option.value === platoAnterior)) {
+          platoSelect.value = platoAnterior;
+        }
+      }
+
+      tipoSelect.addEventListener("change", actualizarPlatos);
+
+      actualizarPlatos();
 
       wrapper.appendChild(label);
-      wrapper.appendChild(select);
-      wrapper.appendChild(infantilLabel);
-      wrapper.appendChild(infantilSelect);
+      wrapper.appendChild(tipoSelect);
+      wrapper.appendChild(platoLabel);
+      wrapper.appendChild(platoSelect);
 
       menuContainer.appendChild(wrapper);
     }
@@ -201,7 +335,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   });
 
-  // Generar los menús iniciales
+  // Generar menús iniciales
   generarMenus();
 
   // =====================================
@@ -241,38 +375,40 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    // Obtener los menús de cada asistente
+    // Tipo de menú
+    const menuTipo =
+      attendance === "Sí"
+        ? [...menuContainer.querySelectorAll(".menu-tipo")].map(
+          (select) => select.value,
+        )
+        : [];
+
+    // Platos
     const menus =
       attendance === "Sí"
         ? [...menuContainer.querySelectorAll(".guest-menu")].map(
-            (select) => select.value,
-          )
+          (select) => select.value,
+        )
         : [];
 
-    const menuInfantil =
-      attendance === "Sí"
-        ? [...menuContainer.querySelectorAll(".infantil-menu")].map(
-            (select) => select.value,
-          )
-        : [];
-
+    // Validar menús
     if (
       attendance === "Sí" &&
-      (menus.some((menu) => !menu) || menuInfantil.some((menu) => !menu))
+      (menuTipo.some((tipo) => !tipo) || menus.some((menu) => !menu))
     ) {
       msg.textContent =
-        "Selecciona el menú y la opción infantil de cada asistente.";
+        "Selecciona el tipo de menú y el plato de cada asistente.";
       return;
     }
 
-    // Preparar información para Google Apps Script
+    // Payload
     const payload = {
       action: "rsvp",
       guestName: guestName,
       attendance: attendance,
       people: cantidad,
+      menuTipo: menuTipo,
       menus: menus,
-      menuInfantil: menuInfantil,
     };
 
     const button = form.querySelector(".submit-button");
@@ -310,15 +446,3 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 });
-
-function doGet(e) {
-  if (e && e.parameter && e.parameter.action === "getConfig") {
-    return ContentService.createTextOutput("{}").setMimeType(
-      ContentService.MimeType.JSON,
-    );
-  }
-
-  return ContentService.createTextOutput(
-    "Servicio de confirmaciones activo",
-  ).setMimeType(ContentService.MimeType.TEXT);
-}

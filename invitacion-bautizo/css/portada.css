@@ -1,4 +1,3 @@
-
 /* CONFIGURACIÓN GENERAL */
 
 * {
@@ -107,13 +106,11 @@ body {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(
-        to bottom,
-        rgba(35, 17, 27, 0.05) 0%,
-        rgba(35, 17, 27, 0.08) 30%,
-        rgba(35, 17, 27, 0.40) 65%,
-        rgba(35, 17, 27, 0.76) 100%
-    );
+    background: linear-gradient(to bottom,
+            rgba(35, 17, 27, 0.05) 0%,
+            rgba(35, 17, 27, 0.08) 30%,
+            rgba(35, 17, 27, 0.40) 65%,
+            rgba(35, 17, 27, 0.76) 100%);
 }
 
 /* TEXTOS */
@@ -173,12 +170,10 @@ body {
     display: block;
     width: 110px;
     height: 2px;
-    background: linear-gradient(
-        to right,
-        transparent,
-        #f5d49e,
-        transparent
-    );
+    background: linear-gradient(to right,
+            transparent,
+            #f5d49e,
+            transparent);
     margin: 18px auto;
 }
 
@@ -209,6 +204,7 @@ body {
         opacity: 0;
         transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -344,6 +340,7 @@ body {
 /* PREFERENCIAS DE MOVIMIENTO */
 
 @media (prefers-reduced-motion: reduce) {
+
     .scene,
     .scene-image,
     .scene-caption,
@@ -378,6 +375,33 @@ body {
     animation: aparecerTexto 1.2s ease 2.7s forwards;
 }
 
+.scene.active .etapa-4 {
+    animation: aparecerTexto 1.5s ease 3.8s forwards;
+}
+
+.scene-caption .etapa-4 {
+    max-width: 650px;
+    margin: 18px auto 10px;
+    padding: 0 20px;
+
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+
+    color: #fff;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .scene-caption .etapa-4 {
+        font-size: 12px;
+        line-height: 1.6;
+        padding: 0 15px;
+        margin-top: 12px;
+    }
+}
+
 @keyframes aparecerTexto {
     from {
         opacity: 0;
@@ -394,4 +418,336 @@ body {
     opacity: 0;
     animation: none;
     transform: translateY(25px);
+}
+
+
+/* bienvenida */
+/* =====================================
+   PANTALLA DE BIENVENIDA
+===================================== */
+
+
+/* PANTALLA DE BIENVENIDA */
+
+
+/* =====================================
+   PANTALLA DE BIENVENIDA
+===================================== */
+
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #211c19,
+        #45372d,
+        #211c19
+    );
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.welcome-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* CONTENIDO */
+
+.welcome-content {
+    width: min(90%, 450px);
+    text-align: center;
+    padding: 35px 25px;
+    color: #fff;
+
+    animation: welcomeAppear 1.2s ease both;
+}
+
+.welcome-heart {
+    display: block;
+    color: #c5a06b;
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.welcome-subtitle {
+    color: #e4d2b5;
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 1.7;
+}
+
+.welcome-content h1 {
+    color: #e8c995;
+    font-family: inherit;
+    font-size: clamp(25px, 6vw, 36px);
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.welcome-line {
+    display: block;
+    width: 65px;
+    height: 1px;
+    background: #c5a06b;
+    margin: 25px auto;
+}
+
+/* =====================================
+   SOBRE DE INVITACIÓN
+===================================== */
+
+.welcome-button {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 230px;
+    height: 145px;
+
+    margin: 15px auto 0;
+    padding: 0 15px 22px;
+
+    border: 1px solid #c5a06b;
+    border-radius: 5px;
+
+    background: linear-gradient(
+        145deg,
+        #f5e5c9,
+        #d9bd91
+    );
+
+    color: #45372d;
+
+    cursor: pointer;
+    overflow: visible;
+
+    perspective: 800px;
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.35),
+        inset 0 0 15px rgba(255, 255, 255, 0.4);
+
+    transform-origin: center bottom;
+
+    transition:
+        transform 2s ease-in-out,
+        box-shadow 2s ease-in-out;
+}
+
+/* SOLAPA DEL SOBRE */
+
+.welcome-button::before {
+    content: "";
+
+    position: absolute;
+    top: -1px;
+    left: -1px;
+
+    width: calc(100% + 2px);
+    height: 75px;
+
+    background: linear-gradient(
+        145deg,
+        #e8d2ac,
+        #c5a06b
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top center;
+
+    transform: rotateX(0deg);
+
+    transition: transform 2s ease-in-out;
+
+    z-index: 3;
+}
+
+/* PLIEGUES DEL SOBRE */
+
+.welcome-button::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            35deg,
+            transparent 49.5%,
+            rgba(139, 101, 54, 0.35) 50%,
+            transparent 50.8%
+        ),
+        linear-gradient(
+            -35deg,
+            transparent 49.5%,
+            rgba(139, 101, 54, 0.35) 50%,
+            transparent 50.8%
+        );
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* CORAZÓN */
+
+.envelope-heart {
+    position: relative;
+    z-index: 4;
+
+    color: #9c7442;
+    font-size: 25px;
+    margin-bottom: 5px;
+
+    transition: transform 1s ease;
+}
+
+/* TEXTO */
+
+.envelope-text {
+    position: relative;
+    z-index: 4;
+
+    color: #45372d;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   ANIMACIÓN DE APERTURA AL HACER CLIC
+===================================== */
+
+.welcome-button.opening {
+    transform: translateY(-10px) scale(1.06);
+
+    box-shadow:
+        0 22px 35px rgba(0, 0, 0, 0.45);
+}
+
+.welcome-button.opening::before {
+    transform: rotateX(180deg);
+}
+
+.welcome-button.opening .envelope-heart {
+    transform: scale(1.3);
+}
+
+/* EVITAR CLICS REPETIDOS */
+
+.welcome-button:disabled {
+    cursor: default;
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+.welcome-footer {
+    margin-top: 30px;
+    color: #d6c4a7;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   APARICIÓN DE LA BIENVENIDA
+===================================== */
+
+@keyframes welcomeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-content {
+        animation: none;
+    }
+
+    .welcome-button,
+    .welcome-button::before,
+    .envelope-heart {
+        transition-duration: 0.2s;
+    }
+}
+
+
+/* ==========================================
+   PRESENTACIÓN DE FOTOGRAFÍAS
+========================================== */
+
+.presentation {
+    display: block !important;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+    visibility: visible;
+    opacity: 1;
+}
+
+.presentation .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.presentation .scene.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 2;
+}
+
+#sceneOne.active,
+#sceneTwo.active {
+    display: flex !important;
+}
+
+/* ==========================================
+   JUEGOS PIROTÉCNICOS
+========================================== */
+
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    pointer-events: none;
+    opacity: 1;
 }

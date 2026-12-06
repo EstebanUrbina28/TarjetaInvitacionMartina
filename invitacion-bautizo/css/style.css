@@ -191,6 +191,11 @@ body {
   color: var(--gold);
   border-left: 1px solid #c5a06b;
   border-right: 1px solid #c5a06b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  line-height: 1;
 }
 .event-row {
   width: 100%;
