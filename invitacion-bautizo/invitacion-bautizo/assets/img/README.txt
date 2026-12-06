@@ -1,1 +1,0 @@
-Coloca aquí la fotografía autorizada de la niña como foto-nina.jpg y una imagen de portada como portada.jpg. Usa imágenes propias o con licencia. Para la vista previa de WhatsApp, la imagen debe tener URL pública HTTPS y estar declarada en og:image.
