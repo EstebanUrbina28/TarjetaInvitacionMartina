@@ -377,6 +377,8 @@ body {
 
 .scene.active .etapa-4 {
     animation: aparecerTexto 1.5s ease 3.8s forwards;
+     font-size: 12px;
+
 }
 
 .scene-caption .etapa-4 {
@@ -434,6 +436,11 @@ body {
    PANTALLA DE BIENVENIDA
 ===================================== */
 
+
+/* =====================================
+   PANTALLA DE BIENVENIDA
+===================================== */
+
 .welcome-screen {
     position: fixed;
     inset: 0;
@@ -443,12 +450,7 @@ body {
     justify-content: center;
     align-items: center;
 
-    background: linear-gradient(
-        135deg,
-        #211c19,
-        #45372d,
-        #211c19
-    );
+    background: rgba(240, 244, 248, 1);
 
     opacity: 1;
     visibility: visible;
@@ -470,27 +472,27 @@ body {
     width: min(90%, 450px);
     text-align: center;
     padding: 35px 25px;
-    color: #fff;
+    color: #9d657c;
 
     animation: welcomeAppear 1.2s ease both;
 }
 
 .welcome-heart {
     display: block;
-    color: #c5a06b;
+    color: #e8a9c2;
     font-size: 55px;
     margin-bottom: 20px;
 }
 
 .welcome-subtitle {
-    color: #e4d2b5;
+    color: #a8798d;
     font-size: 14px;
     letter-spacing: 1px;
     line-height: 1.7;
 }
 
 .welcome-content h1 {
-    color: #e8c995;
+    color: #b87591;
     font-family: inherit;
     font-size: clamp(25px, 6vw, 36px);
     font-weight: 400;
@@ -501,7 +503,7 @@ body {
     display: block;
     width: 65px;
     height: 1px;
-    background: #c5a06b;
+    background: #e8a9c2;
     margin: 25px auto;
 }
 
@@ -523,25 +525,24 @@ body {
     margin: 15px auto 0;
     padding: 0 15px 22px;
 
-    border: 1px solid #c5a06b;
+    border: 1px solid #e8a9c2;
     border-radius: 5px;
 
     background: linear-gradient(
         145deg,
-        #f5e5c9,
-        #d9bd91
+        #fff5f8,
+        #fbe8ee
     );
 
-    color: #45372d;
+    color: #a65f7c;
 
     cursor: pointer;
     overflow: visible;
-
     perspective: 800px;
 
     box-shadow:
-        0 12px 25px rgba(0, 0, 0, 0.35),
-        inset 0 0 15px rgba(255, 255, 255, 0.4);
+        0 12px 25px rgba(160, 105, 130, 0.20),
+        inset 0 0 15px rgba(255, 255, 255, 0.7);
 
     transform-origin: center bottom;
 
@@ -564,8 +565,8 @@ body {
 
     background: linear-gradient(
         145deg,
-        #e8d2ac,
-        #c5a06b
+        #fbe8ee,
+        #e8a9c2
     );
 
     clip-path: polygon(
@@ -575,7 +576,6 @@ body {
     );
 
     transform-origin: top center;
-
     transform: rotateX(0deg);
 
     transition: transform 2s ease-in-out;
@@ -583,7 +583,7 @@ body {
     z-index: 3;
 }
 
-/* PLIEGUES DEL SOBRE */
+/* PLIEGUES */
 
 .welcome-button::after {
     content: "";
@@ -595,13 +595,13 @@ body {
         linear-gradient(
             35deg,
             transparent 49.5%,
-            rgba(139, 101, 54, 0.35) 50%,
+            rgba(200, 130, 160, 0.25) 50%,
             transparent 50.8%
         ),
         linear-gradient(
             -35deg,
             transparent 49.5%,
-            rgba(139, 101, 54, 0.35) 50%,
+            rgba(200, 130, 160, 0.25) 50%,
             transparent 50.8%
         );
 
@@ -615,34 +615,34 @@ body {
     position: relative;
     z-index: 4;
 
-    color: #9c7442;
+    color: #d887a7;
     font-size: 25px;
     margin-bottom: 5px;
 
     transition: transform 1s ease;
 }
 
-/* TEXTO */
+/* TEXTO DEL SOBRE */
 
 .envelope-text {
     position: relative;
     z-index: 4;
 
-    color: #45372d;
+    color: #a65f7c;
     font-family: inherit;
     font-size: 14px;
     letter-spacing: 1px;
 }
 
 /* =====================================
-   ANIMACIÓN DE APERTURA AL HACER CLIC
+   APERTURA AL HACER CLIC
 ===================================== */
 
 .welcome-button.opening {
     transform: translateY(-10px) scale(1.06);
 
     box-shadow:
-        0 22px 35px rgba(0, 0, 0, 0.45);
+        0 22px 35px rgba(160, 105, 130, 0.30);
 }
 
 .welcome-button.opening::before {
@@ -665,13 +665,13 @@ body {
 
 .welcome-footer {
     margin-top: 30px;
-    color: #d6c4a7;
+    color: #a8798d;
     font-size: 12px;
     letter-spacing: 1px;
 }
 
 /* =====================================
-   APARICIÓN DE LA BIENVENIDA
+   APARICIÓN
 ===================================== */
 
 @keyframes welcomeAppear {
@@ -686,7 +686,7 @@ body {
     }
 }
 
-/* RESPETAR MOVIMIENTO REDUCIDO */
+/* MOVIMIENTO REDUCIDO */
 
 @media (prefers-reduced-motion: reduce) {
     .welcome-content {
@@ -699,7 +699,6 @@ body {
         transition-duration: 0.2s;
     }
 }
-
 
 /* ==========================================
    PRESENTACIÓN DE FOTOGRAFÍAS
