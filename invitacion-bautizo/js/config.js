@@ -11,7 +11,7 @@ defaults: {
     churchPlace: "Lugar de la ceremonia\n Capilla Sumatambo",
     churchDateTime: "26 de diciembre 2026",
     partyTimeV2: "6:00 pm",
-    partyPlace: "Lugar de recepción\nRestaurante gastro cuy",
+    partyPlace: "Lugar de recepción\nRestaurante Gastro Cuy",
     partyTime: "Torobajo, Cl 18 #50-110",
     eventDate: "26 de diciembre 2026",
     eventUbi: "8:00 pm,"
