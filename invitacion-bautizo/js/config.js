@@ -14,7 +14,7 @@ defaults: {
     partyPlace: "Lugar de recepción\nRestaurante Gastro Cuy",
     partyTime: "Torobajo, Cl 18 #50-110",
     eventDate: "26 de diciembre 2026",
-    eventUbi: "8:00 pm,"
+    eventUbi: "7:00 pm,"
 }
 
 };

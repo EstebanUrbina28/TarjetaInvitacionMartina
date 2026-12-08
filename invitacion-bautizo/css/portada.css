@@ -376,10 +376,10 @@ body {
 }
 
 .scene.active .etapa-4 {
+    font-size: clamp(14px, 2.5vw, 20px);
     animation: aparecerTexto 1.5s ease 3.8s forwards;
-     font-size: 12px;
-
 }
+
 
 .scene-caption .etapa-4 {
     max-width: 650px;
@@ -431,15 +431,9 @@ body {
 
 /* PANTALLA DE BIENVENIDA */
 
-
-/* =====================================
+/* =========================================
    PANTALLA DE BIENVENIDA
-===================================== */
-
-
-/* =====================================
-   PANTALLA DE BIENVENIDA
-===================================== */
+========================================= */
 
 .welcome-screen {
     position: fixed;
@@ -450,7 +444,12 @@ body {
     justify-content: center;
     align-items: center;
 
-    background: rgba(240, 244, 248, 1);
+    background: linear-gradient(
+        135deg,
+        #fbe8ee,
+        #f8dce6,
+        #fbe8ee
+    );
 
     opacity: 1;
     visibility: visible;
@@ -460,113 +459,139 @@ body {
         visibility 1s ease;
 }
 
+/* OCULTAR BIENVENIDA */
+
 .welcome-screen.hide {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
 
-/* CONTENIDO */
+/* =========================================
+   CONTENIDO DE BIENVENIDA
+========================================= */
 
 .welcome-content {
     width: min(90%, 450px);
-    text-align: center;
-    padding: 35px 25px;
-    color: #9d657c;
+    padding: 30px 20px;
 
-    animation: welcomeAppear 1.2s ease both;
+    text-align: center;
+    color: #a65f7c;
+
+    animation: welcomeAppear 1.5s ease forwards;
 }
+
+/* CORAZÓN SUPERIOR */
 
 .welcome-heart {
     display: block;
+    margin-bottom: 15px;
+
     color: #e8a9c2;
     font-size: 55px;
-    margin-bottom: 20px;
+
+    animation: heartPulse 2s infinite ease-in-out;
 }
+
+/* SUBTÍTULO */
 
 .welcome-subtitle {
+    margin-bottom: 12px;
+
     color: #a8798d;
-    font-size: 14px;
+    font-size: 16px;
     letter-spacing: 1px;
-    line-height: 1.7;
 }
 
+/* TÍTULO */
+
 .welcome-content h1 {
+    margin-bottom: 18px;
+
     color: #b87591;
-    font-family: inherit;
-    font-size: clamp(25px, 6vw, 36px);
-    font-weight: 400;
-    margin: 20px 0;
+    font-size: clamp(30px, 6vw, 42px);
+    font-weight: 500;
 }
+
+/* LÍNEA DECORATIVA */
 
 .welcome-line {
     display: block;
-    width: 65px;
-    height: 1px;
+
+    width: 90px;
+    height: 2px;
+
+    margin: 0 auto 25px;
+
     background: #e8a9c2;
-    margin: 25px auto;
 }
 
-/* =====================================
-   SOBRE DE INVITACIÓN
-===================================== */
+/* =========================================
+   SOBRE BLANCO MÁS GRANDE
+========================================= */
 
 .welcome-button {
     position: relative;
 
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
-    justify-content: flex-end;
 
-    width: 230px;
-    height: 145px;
+    width: 290px;
+    height: 185px;
 
-    margin: 15px auto 0;
-    padding: 0 15px 22px;
+    max-width: 90%;
 
-    border: 1px solid #e8a9c2;
-    border-radius: 5px;
+    margin: 25px auto;
+    padding: 15px;
+
+    overflow: visible;
 
     background: linear-gradient(
         145deg,
-        #fff5f8,
-        #fbe8ee
+        #ffffff,
+        #f8f3f5
     );
+
+    border: 1px solid #e8c4d2;
+    border-radius: 6px;
 
     color: #a65f7c;
 
     cursor: pointer;
-    overflow: visible;
-    perspective: 800px;
+
+    perspective: 1000px;
+    transform-origin: center bottom;
 
     box-shadow:
-        0 12px 25px rgba(160, 105, 130, 0.20),
-        inset 0 0 15px rgba(255, 255, 255, 0.7);
-
-    transform-origin: center bottom;
+        0 16px 30px rgba(130, 75, 100, 0.22),
+        0 5px 12px rgba(130, 75, 100, 0.12),
+        inset 0 0 18px rgba(220, 190, 205, 0.18);
 
     transition:
         transform 2s ease-in-out,
         box-shadow 2s ease-in-out;
 }
 
-/* SOLAPA DEL SOBRE */
+/* =========================================
+   SOLAPA DEL SOBRE
+========================================= */
 
 .welcome-button::before {
     content: "";
 
     position: absolute;
-    top: -1px;
-    left: -1px;
+    top: 0;
+    left: 0;
 
-    width: calc(100% + 2px);
-    height: 75px;
+    width: 100%;
+    height: 95px;
 
     background: linear-gradient(
         145deg,
-        #fbe8ee,
-        #e8a9c2
+        #fffefe,
+        #eee4e9
     );
 
     clip-path: polygon(
@@ -578,12 +603,18 @@ body {
     transform-origin: top center;
     transform: rotateX(0deg);
 
+    filter: drop-shadow(
+        0 5px 5px rgba(120, 75, 95, 0.25)
+    );
+
     transition: transform 2s ease-in-out;
 
     z-index: 3;
 }
 
-/* PLIEGUES */
+/* =========================================
+   PLIEGUES DEL SOBRE
+========================================= */
 
 .welcome-button::after {
     content: "";
@@ -594,90 +625,95 @@ body {
     background:
         linear-gradient(
             35deg,
-            transparent 49.5%,
-            rgba(200, 130, 160, 0.25) 50%,
-            transparent 50.8%
+            transparent 49%,
+            rgba(180, 130, 150, 0.28) 50%,
+            transparent 51%
         ),
         linear-gradient(
             -35deg,
-            transparent 49.5%,
-            rgba(200, 130, 160, 0.25) 50%,
-            transparent 50.8%
+            transparent 49%,
+            rgba(180, 130, 150, 0.28) 50%,
+            transparent 51%
         );
 
     z-index: 1;
-    pointer-events: none;
 }
 
-/* CORAZÓN */
+/* =========================================
+   CONTENIDO DEL SOBRE
+========================================= */
 
 .envelope-heart {
     position: relative;
     z-index: 4;
 
+    margin-bottom: 8px;
+
     color: #d887a7;
-    font-size: 25px;
-    margin-bottom: 5px;
+    font-size: 34px;
 
     transition: transform 1s ease;
 }
-
-/* TEXTO DEL SOBRE */
 
 .envelope-text {
     position: relative;
     z-index: 4;
 
     color: #a65f7c;
-    font-family: inherit;
-    font-size: 14px;
+    font-size: 17px;
     letter-spacing: 1px;
 }
 
-/* =====================================
-   APERTURA AL HACER CLIC
-===================================== */
+/* =========================================
+   ANIMACIÓN DE APERTURA AL HACER CLIC
+========================================= */
 
 .welcome-button.opening {
-    transform: translateY(-10px) scale(1.06);
+    transform: translateY(-12px) scale(1.06);
 
     box-shadow:
-        0 22px 35px rgba(160, 105, 130, 0.30);
+        0 25px 45px rgba(130, 75, 100, 0.30),
+        0 10px 20px rgba(130, 75, 100, 0.18);
 }
+
+/* ABRIR SOLAPA */
 
 .welcome-button.opening::before {
     transform: rotateX(180deg);
 }
 
+/* ANIMAR CORAZÓN */
+
 .welcome-button.opening .envelope-heart {
     transform: scale(1.3);
 }
 
-/* EVITAR CLICS REPETIDOS */
+/* BOTÓN DESHABILITADO */
 
 .welcome-button:disabled {
     cursor: default;
 }
 
-/* =====================================
-   PIE DE PÁGINA
-===================================== */
+/* =========================================
+   TEXTO INFERIOR
+========================================= */
 
 .welcome-footer {
-    margin-top: 30px;
+    margin-top: 25px;
+
     color: #a8798d;
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 1px;
 }
 
-/* =====================================
-   APARICIÓN
-===================================== */
+/* =========================================
+   ANIMACIONES
+========================================= */
 
 @keyframes welcomeAppear {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(25px);
     }
 
     to {
@@ -686,17 +722,32 @@ body {
     }
 }
 
-/* MOVIMIENTO REDUCIDO */
+@keyframes heartPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-    .welcome-content {
+    .welcome-content,
+    .welcome-heart {
         animation: none;
     }
 
     .welcome-button,
     .welcome-button::before,
-    .envelope-heart {
-        transition-duration: 0.2s;
+    .envelope-heart,
+    .welcome-screen {
+        transition-duration: 0.01ms;
     }
 }
 
